@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Notícias</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<form action="/" method="GET" class="barra-pesquisa">
+            <input type="text" name="q" placeholder="Buscar notícias..." required />
+            <button type="submit">Pesquisar</button>
+ </form>
+
+<body>
+    
+    <header>
+        <div class="container">
+            <div class="logo-area">
+                <img src="logo-noticia.png" alt="Logo do News Portal" class="logo-site">
+                <div class="header-text"> 
+                    <h1>Portal de Notícias</h1>
+                    <p>Fonte da sua Notícia diária</p>
+                </div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#">Início</a></li>
+                    <li><a href="noticia.html">Notícia</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <br>
+
+    <main class="container">
+        
+        <section id="destaques">
+            <h2>Últimas Notícias e Destaques</h2>
+            <article>
+                <img src="operacao-rj.webp" alt="Operação-rj" class="noticia-imagem">
+                <h3>Polícia faz operação contra o comando Vermelho na zona Oeste do Rio</h3>
+                <p>Investigações revelaram a existência de um sistema estruturado de domínio territorial, econômico e bélico instalado na Vila Kennedy; até o momento, duas pessoas morreram e duas foram baleadas</p>
+                <a href="#" class="leia-mais">Leia Mais</a>
+            </article>
+        </section>
+
+       
+            <article>
+                <!-- INÍCIO DO LOOP: Para cada notícia na lista... -->
+<% noticias.forEach(function(item) { %>
+<article class="card-noticia">
+<!-- Lógica da Imagem: Se não tiver foto na API, usa uma padrão -->
+<img
+src="<%= item.urlToImage || '/img/padrao.jpg' %>"
+alt="Imagem da notícia"
+onerror="this.src='/img/padrao.jpg'"
+/>
+<div class="conteudo">
+<h3><%= item.title %></h3>
+<!-- Descrição (limita caso venha vazio) -->
+<p><%= item.description || 'Sem descrição disponível.' %></p>
+<!-- Link para a notícia original -->
+<a href="<%= item.url %>" target="_blank" class="botao">Ler Completa</a>
+</div>
+</article>
+<% }); %>
+<!-- FIM DO LOOP -->
+            </article>
+
+        
+        <aside>
+            <section class="video-section">
+                <h3>Vídeo em Destaque</h3>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/0rvxzLJt7x8" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </section>
+            
+            <section class="categorias-section">
+                <h3>Categorias</h3>
+                <ul class="lista-categorias">
+                    <li><a href="#">Política</a></li>
+                    <li><a href="#">Economia</a></li>
+                    <li><a href="#">Esportes</a></li>
+                    <li><a href="#">Tecnologia</a></li>
+                    <li><a href="#">Mundo</a></li>
+                </ul>
+            </section>
+
+            <section class="mais-lidas-section">
+                <h3>Mais lidas</h3>
+                <ol class="lista-mais-lidas">
+                    <li><a href="#">Polícia faz operação contra o comando Vermelho na zona Oeste do Rio</a></li>
+                    <li><a href="#">IBGE abre 9.590 vagas temporárias para concurso</a></li>
+                    <li><a href="#">Novas regras de aposentadoria em vigor</a></li>
+                    <li><a href="#">Dólar atinge a menor cotação do ano</a></li>
+                </ol>
+             </section>
+        </aside>
+
+    </main>
+    
+    <footer id="contato">
+        <div class="container">
+            <p>&copy; 2025 Portal de Notícias. Todos os direitos reservados.</p>
+            <nav>
+                <ul>
+                    <li><a href="#">Termo de Uso</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+    
+</body>
+</html>
